@@ -20,7 +20,7 @@ export interface Projeto {
 
 /** O que um recrutador procura primeiro. */
 export const resumo = [
-  { titulo: 'Hoje', texto: 'Desenvolvedora Júnior na Foxconn' },
+  { titulo: 'Hoje', texto: 'Desenvolvedora Full Stack Jr. na Foxconn' },
   { titulo: 'Aberta a', texto: 'Freelas e colaborações em projetos' },
   { titulo: 'Principais ferramentas', texto: 'Angular, TypeScript, Java, Spring Boot e Python' },
   { titulo: 'Formação', texto: 'Ciências da Computação na Fametro, 6º período' },
@@ -71,15 +71,31 @@ export const projetos: Projeto[] = [
   {
     titulo: 'Changeover',
     contexto: 'Foxconn, sistema interno',
-    descricao: 'Sistema que controla a troca de produto nas linhas de produção da fábrica.',
-    ferramentas: ['Angular', 'TypeScript', 'Java', 'Spring Boot', 'SQL Server'],
+    descricao:
+      'Gestão do setup das linhas de montagem na troca de produto. Fiz telas e funcionalidades, e um painel que mostra o andamento em tempo real.',
+    ferramentas: ['Angular', 'TypeScript', 'Java', 'Spring Boot', 'WebSocket', 'SQL Server'],
     links: [],
   },
   {
     titulo: 'Downtime',
     contexto: 'Foxconn, sistema interno',
-    descricao: 'Sistema para paradas de linha na produção da fábrica.',
+    descricao: 'Controle das paradas de linha na produção. Desenvolvi componentes do design system usado nas telas.',
     ferramentas: ['Angular', '.NET'],
+    links: [],
+  },
+  {
+    titulo: 'SmartDots',
+    contexto: 'Projeto acadêmico',
+    descricao:
+      'Dispositivo de baixo custo que ensina Braille por áudio e tato. Sou coautora do artigo científico.',
+    ferramentas: ['Arduino'],
+    links: [],
+  },
+  {
+    titulo: 'Monitoramento de fumaça',
+    contexto: 'Projeto acadêmico em equipe',
+    descricao: 'Sistema orientado a eventos. Fui responsável pelos diagramas de arquitetura e de sequência.',
+    ferramentas: ['Redis', 'Docker'],
     links: [],
   },
   {
@@ -110,38 +126,38 @@ export const projetos: Projeto[] = [
 
 export const experiencias = [
   {
-    quando: 'Atual',
-    cargo: 'Desenvolvedora Júnior',
+    quando: 'jul/2026 até hoje',
+    cargo: 'Desenvolvedora Full Stack Jr.',
     empresa: 'Foxconn',
     descricao:
-      'Aplicações web com Angular e TypeScript no front-end e Java com Spring Boot no back-end, além de funcionalidades em Python e integração de APIs REST com MySQL.',
+      'Sistemas usados na produção industrial, com Angular, TypeScript, Java, Spring Boot e Python. Implementei atualização em tempo real via WebSocket, criei componentes do design system e contribuí com ajustes na transcrição de voz por IA, que permite ao operador registrar ocorrências falando.',
   },
   {
-    quando: 'Anterior',
-    cargo: 'Estagiária de TI e Monitoramento',
+    quando: 'jul/2025 a mai/2026',
+    cargo: 'Estagiária de TI',
     empresa: 'DigiBoard',
     descricao:
-      'Monitoramento da infraestrutura de TI com Zabbix e Grafana e desenvolvimento de dashboards de consumo de energia e eficiência dos servidores.',
+      'Criei um dashboard em Grafana para monitorar servidores. Acompanhei servidores, firewall e backups, atendi chamados pelo GLPI e documentei políticas de TI.',
   },
   {
-    quando: 'Freelancer',
-    cargo: 'Desenvolvedora de Software',
+    quando: 'jan/2026 a jun/2026',
+    cargo: 'Desenvolvedora Web, freelancer',
     empresa: 'Amazonas Refrilar',
     descricao:
-      'Loja online em Angular integrada ao Strapi, das telas e componentes até a publicação no Vercel.',
+      'Loja online em Angular integrada ao Strapi e publicada na Vercel, com nota A+ no SecurityHeaders.com.',
   },
   {
-    quando: 'Freelancer',
-    cargo: 'Desenvolvedora',
+    quando: 'jul/2025 a jan/2026',
+    cargo: 'Desenvolvedora Web, freelancer',
     empresa: 'Sagatti',
     descricao:
-      'Sistema de gerenciamento de veículos, do levantamento de requisitos à entrega: cadastro, controle de frota e relatórios, com JavaScript e MySQL.',
+      'Sistema de rastreamento veicular: painel web para acompanhamento de frotas, com cadastro, controle e relatórios, em JavaScript e MySQL.',
   },
   {
-    quando: 'Ensino',
+    quando: 'fev/2025 a jun/2025',
     cargo: 'Instrutora de Informática',
     empresa: 'Microlins',
-    descricao: 'Aulas de tecnologia da informação e capacitação de alunos.',
+    descricao: 'Ensinei informática básica e avançada, redes LAN e WAN e instalação de software.',
   },
 ];
 
@@ -149,10 +165,10 @@ export const experiencias = [
 export const principais = ['Angular', 'TypeScript', 'Java', 'Spring Boot', 'Python', '.NET'];
 
 export const ferramentas = [
-  { area: 'Também programo com', itens: ['JavaScript', 'React', 'Node.js', 'Strapi', 'HTML', 'CSS', 'SCSS', 'Bootstrap', 'C', 'C++'] },
+  { area: 'Também programo com', itens: ['JavaScript', 'React', 'Node.js', 'Strapi', 'WebSocket', 'Keycloak', 'HTML', 'CSS', 'SCSS', 'Bootstrap', 'C', 'C++'] },
   { area: 'Banco de dados', itens: ['MySQL', 'PostgreSQL', 'SQL Server', 'MariaDB', 'DBeaver'] },
-  { area: 'Infraestrutura', itens: ['Linux', 'Docker', 'Zabbix', 'Grafana'] },
-  { area: 'Código e testes', itens: ['Git', 'GitLab', 'GitHub', 'Postman', 'JetBrains'] },
+  { area: 'Infraestrutura', itens: ['Linux', 'Docker', 'Zabbix', 'Grafana', 'Vercel', 'Cloudflare'] },
+  { area: 'Código e testes', itens: ['Git', 'GitLab', 'GitHub', 'Postman', 'Swagger', 'JetBrains'] },
   { area: 'Design e organização', itens: ['Figma', 'Jira', 'Trello'] },
 ];
 

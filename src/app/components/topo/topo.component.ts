@@ -21,7 +21,7 @@ import { contatos, curriculo, resumo } from '../../data/portfolio';
       <div class="abertura">
         <h1>Desenvolvo sistemas web, da tela ao banco de dados.</h1>
         <p>
-          Sou a Maria Vitória, desenvolvedora júnior na Foxconn, em Manaus. Trabalho com
+          Sou a Maria Vitória, desenvolvedora full stack jr. na Foxconn, em Manaus. Trabalho com
           Angular, Java, Spring Boot e Python.
         </p>
         <ul>
