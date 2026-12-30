@@ -27,7 +27,7 @@ export const resumo = [
 ];
 
 /** Botões do filtro de projetos. Cada um precisa existir em `ferramentas` de algum projeto. */
-export const filtros = ['Angular', 'TypeScript', 'Java', 'Python', 'MySQL', 'Grafana'];
+export const filtros = ['Angular', 'TypeScript', 'Java', '.NET', 'Python', 'MySQL', 'Grafana'];
 
 export const curriculo = 'curriculo-maria-vitoria.pdf';
 
@@ -79,7 +79,7 @@ export const projetos: Projeto[] = [
     titulo: 'Downtime',
     contexto: 'Foxconn, sistema interno',
     descricao: 'Sistema para paradas de linha na produção da fábrica.',
-    ferramentas: [],
+    ferramentas: ['Angular', '.NET'],
     links: [],
   },
   {
