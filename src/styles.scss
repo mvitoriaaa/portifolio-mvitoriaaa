@@ -2,14 +2,14 @@
 @use '@fontsource-variable/atkinson-hyperlegible-next/wght.css' as texto;
 
 :root {
-  color-scheme: light;
-  --azul: #1b3fa6;
-  --amarelo: #ffc93c;
-  --tinta: #15181d;
-  --tinta-suave: #565c66;
-  --fundo: #f4f5f7;
-  --branco: #fff;
-  --linha: #d5d8dd;
+  color-scheme: dark;
+  --azul: #a9bcd9;
+  --verde: #a9c4b2;
+  --tinta: #edeef0;
+  --tinta-suave: #a2a6ae;
+  --fundo: #131416;
+  --preto: #0a0a0b;
+  --linha: #2c2e33;
   --titulo: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
   --texto: 'Atkinson Hyperlegible Next Variable', Verdana, sans-serif;
 }
@@ -20,7 +20,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--branco);
+  background: var(--preto);
   color: var(--tinta);
   font: 1.0625rem/1.55 var(--texto);
 }

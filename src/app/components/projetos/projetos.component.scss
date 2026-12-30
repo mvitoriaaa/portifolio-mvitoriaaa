@@ -1,3 +1,18 @@
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--linha);
+  background: none;
+  color: var(--tinta-suave);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+button:hover { border-color: var(--verde); color: var(--tinta); }
+button[aria-pressed='true'] { border-color: var(--verde); background: var(--verde); color: var(--preto); }
+button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+
 .destaque {
   display: grid;
   grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);

@@ -18,6 +18,17 @@ export interface Projeto {
   imagem?: { src: string; alt: string; fundo: string };
 }
 
+/** O que um recrutador procura primeiro. */
+export const resumo = [
+  { titulo: 'Hoje', texto: 'Estagiária de TI e Monitoramento na DigiBoard' },
+  { titulo: 'Procuro', texto: 'Estágio, vaga júnior ou freela' },
+  { titulo: 'Principais ferramentas', texto: 'Angular, TypeScript, Java, Python, Zabbix e Grafana' },
+  { titulo: 'Formação', texto: 'Ciências da Computação, Fametro' },
+];
+
+/** Botões do filtro de projetos. Cada um precisa existir em `ferramentas` de algum projeto. */
+export const filtros = ['Angular', 'TypeScript', 'Java', 'Python', 'MySQL', 'Grafana'];
+
 export const contatos: Link[] = [
   // Para mostrar o e-mail, adicione: { label: 'E-mail', href: 'mailto:...' }
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/maria-aparecida-aa68a4243/' },
@@ -36,7 +47,7 @@ export const projetos: Projeto[] = [
     imagem: {
       src: 'assets/projetos/amazonas-refrilar.webp',
       alt: 'Página inicial da loja Amazonas Refrilar, com busca, categorias e um gás refrigerante em destaque',
-      fundo: '#ffc93c',
+      fundo: '#33405a',
     },
   },
   {
@@ -52,7 +63,7 @@ export const projetos: Projeto[] = [
     imagem: {
       src: 'assets/projetos/aquasafe.webp',
       alt: 'Página pública do AquaSafe com a situação da comunidade, a próxima visita e os avisos, em dados de exemplo',
-      fundo: '#1f7a68',
+      fundo: '#33483f',
     },
   },
   {

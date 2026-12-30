@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { projetos } from '../../data/portfolio';
+import { Component, computed, signal } from '@angular/core';
+import { filtros, projetos } from '../../data/portfolio';
 
 @Component({
   selector: 'app-projetos',
@@ -7,7 +7,14 @@ import { projetos } from '../../data/portfolio';
     <section class="faixa" id="projetos">
       <h2>Projetos</h2>
 
-      @for (projeto of comImagem; track projeto.titulo) {
+      <div class="filtros" role="group" aria-label="Filtrar projetos por tecnologia">
+        <button type="button" [attr.aria-pressed]="!filtro()" (click)="filtro.set('')">Todos</button>
+        @for (nome of filtros; track nome) {
+          <button type="button" [attr.aria-pressed]="filtro() === nome" (click)="filtro.set(nome)">{{ nome }}</button>
+        }
+      </div>
+
+      @for (projeto of comImagem(); track projeto.titulo) {
         <article class="destaque">
           <div class="quadro" [style.background]="projeto.imagem!.fundo">
             <img [src]="projeto.imagem!.src" [alt]="projeto.imagem!.alt" width="1440" height="810" />
@@ -27,7 +34,7 @@ import { projetos } from '../../data/portfolio';
       }
 
       <div class="lista">
-        @for (projeto of semImagem; track projeto.titulo) {
+        @for (projeto of semImagem(); track projeto.titulo) {
           <article>
             <div>
               <h3>{{ projeto.titulo }}</h3>
@@ -50,6 +57,11 @@ import { projetos } from '../../data/portfolio';
   styleUrl: './projetos.component.scss',
 })
 export class ProjetosComponent {
-  readonly comImagem = projetos.filter((p) => p.imagem);
-  readonly semImagem = projetos.filter((p) => !p.imagem);
+  readonly filtros = filtros;
+  readonly filtro = signal('');
+  private readonly visiveis = computed(() =>
+    projetos.filter((p) => !this.filtro() || p.ferramentas.includes(this.filtro())),
+  );
+  readonly comImagem = computed(() => this.visiveis().filter((p) => p.imagem));
+  readonly semImagem = computed(() => this.visiveis().filter((p) => !p.imagem));
 }

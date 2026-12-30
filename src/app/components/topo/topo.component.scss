@@ -1,4 +1,4 @@
-.topo { overflow: hidden; background: var(--azul); color: var(--branco); }
+.topo { overflow: hidden; background: var(--preto); }
 
 nav {
   display: flex;
@@ -22,20 +22,20 @@ nav {
 
 h1 { font-size: clamp(2.25rem, 4.5vw, 4.125rem); line-height: 1.02; letter-spacing: -0.035em; }
 
-p { max-width: 42ch; margin-top: 28px; font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
+p { max-width: 42ch; margin-top: 28px; color: var(--tinta-suave); font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
 
 ul { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
 li a {
   display: block;
   padding: 11px 22px;
-  border: 2px solid var(--amarelo);
-  color: var(--branco);
+  border: 1px solid var(--azul);
+  color: var(--azul);
   font-weight: 650;
   text-decoration: none;
   transition: background 0.2s, color 0.2s;
 }
-li:first-child a, li a:hover { background: var(--amarelo); color: var(--tinta); }
-li:first-child a:hover { background: var(--branco); border-color: var(--branco); }
+li:first-child a, li a:hover { background: var(--azul); color: var(--preto); }
+li:first-child a:hover { background: var(--tinta); border-color: var(--tinta); }
 
 /* As telas passam da borda de baixo do topo de propósito. */
 .telas {
@@ -49,6 +49,20 @@ li:first-child a:hover { background: var(--branco); border-color: var(--branco);
   img { border-radius: 22px 22px 0 0; animation: subir 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
   img:last-child { margin-top: clamp(28px, 5vw, 72px); animation-delay: 0.12s; }
 }
+
+.resumo { background: var(--fundo); border-block: 1px solid var(--linha); }
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px clamp(24px, 3vw, 48px);
+  margin-block: 0;
+  padding-block: 32px;
+}
+dt { color: var(--verde); }
+dd { margin: 4px 0 0; }
+
+@media (max-width: 900px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 @keyframes subir { from { transform: translateY(35%); } }
 

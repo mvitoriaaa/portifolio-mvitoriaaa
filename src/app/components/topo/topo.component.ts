@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { contatos } from '../../data/portfolio';
+import { contatos, resumo } from '../../data/portfolio';
 
 @Component({
   selector: 'app-topo',
@@ -16,8 +16,8 @@ import { contatos } from '../../data/portfolio';
         <div class="texto">
           <h1>Desenvolvo sistemas web e cuido da infraestrutura que os mantém no ar.</h1>
           <p>
-            Sou a Maria Aparecida, estudante de Ciências da Computação em Manaus. Procuro estágio,
-            vaga júnior ou freela.
+            Sou a Maria Aparecida, de Manaus. Faço da tela que a pessoa usa ao painel que avisa quando
+            o servidor precisa de atenção.
           </p>
           <ul>
             @for (contato of contatos; track contato.href) {
@@ -31,9 +31,20 @@ import { contatos } from '../../data/portfolio';
         </div>
       </div>
     </header>
+    <section class="resumo" aria-label="Resumo">
+      <dl class="faixa">
+        @for (item of resumo; track item.titulo) {
+          <div>
+            <dt>{{ item.titulo }}</dt>
+            <dd>{{ item.texto }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
   `,
   styleUrl: './topo.component.scss',
 })
 export class TopoComponent {
+  readonly resumo = resumo;
   readonly contatos = contatos.filter((c) => c.href.startsWith('http'));
 }

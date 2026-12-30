@@ -15,7 +15,7 @@ dd { margin: 0; }
 
 .formacao { margin-top: clamp(48px, 7vw, 96px); }
 .formacao article { display: flex; gap: 24px; align-items: center; }
-.formacao img { width: 120px; height: 72px; object-fit: contain; }
+.formacao img { width: 132px; height: 72px; padding: 10px; background: #e4e6ea; object-fit: contain; }
 
 @media (max-width: 760px) {
   .colunas, .formacao { grid-template-columns: minmax(0, 1fr); }

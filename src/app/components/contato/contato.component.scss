@@ -1,5 +1,36 @@
-footer { background: var(--amarelo); }
+footer { background: var(--fundo); border-top: 1px solid var(--linha); }
 h2 { margin-bottom: 16px; }
 ul { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 24px 0 0; padding: 0; list-style: none; }
-li a { display: inline-block; padding-block: 8px; font: 700 clamp(1.5rem, 3vw, 2.25rem) var(--titulo); }
-.assinatura { margin-top: clamp(48px, 7vw, 96px); }
+li a { display: inline-block; padding-block: 8px; color: var(--azul); font: 700 clamp(1.5rem, 3vw, 2.25rem) var(--titulo); }
+.assinatura { margin-top: clamp(48px, 7vw, 96px); color: var(--tinta-suave); }
+
+.colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px clamp(32px, 6vw, 96px); }
+
+form { display: grid; }
+label { margin-bottom: 6px; }
+input, textarea {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 11px 14px;
+  border: 1px solid #6a6e77;
+  border-radius: 0;
+  background: var(--preto);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.armadilha { position: absolute; left: -9999px; width: 1px; }
+button {
+  justify-self: start;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  background: var(--azul);
+  color: var(--preto);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover { background: var(--tinta); }
+form p { min-height: 1.6em; margin-top: 14px; }
