@@ -29,10 +29,10 @@ export const resumo = [
 /** Botões do filtro de projetos. Cada um precisa existir em `ferramentas` de algum projeto. */
 export const filtros = ['Angular', 'TypeScript', 'Java', 'Python', 'MySQL', 'Grafana'];
 
-export const curriculo = 'curriculo-maria-aparecida.pdf';
+export const curriculo = 'curriculo-maria-vitoria.pdf';
 
 export const contatos: Link[] = [
-  // Para mostrar o e-mail, adicione: { label: 'E-mail', href: 'mailto:...' }
+  { label: 'mariaap4recida00670@gmail.com', href: 'mailto:mariaap4recida00670@gmail.com' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/maria-aparecida-aa68a4243/' },
   { label: 'GitHub', href: 'https://github.com/mvitoriaaa' },
 ];

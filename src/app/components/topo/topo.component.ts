@@ -9,7 +9,7 @@ import { contatos, curriculo, resumo } from '../../data/portfolio';
   template: `
     <div class="menu">
       <nav class="faixa" aria-label="Seções">
-        <a class="nome" href="#inicio"><app-logo />Maria Aparecida</a>
+        <a class="nome" href="#inicio"><app-logo />Maria Vitória</a>
         <a href="#projetos">Projetos</a>
         <a href="#experiencia">Experiência</a>
         <a href="#sobre">Sobre</a>
@@ -20,7 +20,7 @@ import { contatos, curriculo, resumo } from '../../data/portfolio';
       <div class="abertura">
         <h1>Desenvolvo sistemas web, da tela ao banco de dados.</h1>
         <p>
-          Sou a Maria Aparecida, desenvolvedora júnior na Foxconn, em Manaus. Trabalho com
+          Sou a Maria Vitória, desenvolvedora júnior na Foxconn, em Manaus. Trabalho com
           Angular, Java, Spring Boot e Python.
         </p>
         <ul>

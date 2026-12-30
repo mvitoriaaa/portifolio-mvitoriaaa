@@ -34,3 +34,8 @@ button {
 }
 button:hover { background: var(--tinta); }
 form p { min-height: 1.6em; margin-top: 14px; }
+
+/* No celular, o e-mail inteiro precisa caber em uma linha. */
+@media (max-width: 480px) {
+  ul a { font-size: min(1.25rem, 5.2vw); }
+}

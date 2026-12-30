@@ -17,7 +17,7 @@ import { contatos } from '../../data/portfolio';
             <p>Estou aberta a freelas e colaborações em projetos.</p>
             <ul>
               @for (contato of contatos; track contato.href) {
-                <li><a [href]="contato.href" target="_blank" rel="noopener">{{ contato.label }}</a></li>
+                <li><a [href]="contato.href" [target]="contato.href.startsWith('http') ? '_blank' : '_self'" rel="noopener">{{ contato.label }}</a></li>
               }
             </ul>
           </div>
@@ -38,7 +38,7 @@ import { contatos } from '../../data/portfolio';
             </form>
           }
         </div>
-        <p class="assinatura"><app-logo />Maria Aparecida, Manaus, {{ ano }}</p>
+        <p class="assinatura"><app-logo />Maria Vitória, Manaus, {{ ano }}</p>
       </div>
     </footer>
   `,

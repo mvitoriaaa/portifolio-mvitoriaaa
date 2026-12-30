@@ -39,7 +39,7 @@ void enviar(@Valid @RequestBody
       <div class="placa tela">
         <b>Vamos conversar?</b>
         <span>Nome</span><i>Ana</i>
-        <span>Mensagem</span><i class="alto">Oi, Maria! Gostei do seu portfólio.</i>
+        <span>Mensagem</span><i class="alto">Oi, Maria Vitória! Gostei do seu portfólio.</i>
         <em>Enviar mensagem</em>
       </div>
     </div>
