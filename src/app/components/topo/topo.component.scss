@@ -54,14 +54,18 @@ dl {
 dt { color: var(--verde); }
 dd { margin: 4px 0 0; }
 
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   header { grid-template-columns: minmax(0, 1fr); }
   .abertura { padding-bottom: 0; }
+}
+
+@media (max-width: 900px) {
   dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 660px) {
   .menu { position: static; }
+  nav { gap: 0 clamp(11px, 4vw, 28px); font-size: clamp(0.9375rem, 4.4vw, 1.0625rem); }
   .nome { width: 100%; }
   /* Quatro itens cabem em uma linha; Sobre fica logo depois de Experiência. */
   nav a[href='#sobre'] { display: none; }

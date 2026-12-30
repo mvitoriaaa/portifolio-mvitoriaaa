@@ -43,6 +43,10 @@ section.faixa, section > .faixa, footer > .faixa { padding-block: clamp(56px, 7.
   html { scroll-behavior: auto; }
 }
 
+/* Em monitores grandes, o site inteiro cresce junto com a tela. */
+@media (min-width: 1800px) { app-root { zoom: 1.2; } }
+@media (min-width: 2400px) { app-root { zoom: 1.55; } }
+
 /* Surgimento ao entrar na tela (revelar.directive.ts). Quem pede menos movimento vê tudo pronto. */
 @media screen and (prefers-reduced-motion: no-preference) {
   .revelar {

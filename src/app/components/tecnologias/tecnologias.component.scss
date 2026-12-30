@@ -26,7 +26,11 @@ dt { margin-bottom: 10px; color: var(--tinta-suave); }
 dl div:first-child dt { column-span: all; }
 dd { margin: 0; font-size: 1.1875rem; line-height: 1.7; }
 
-@media (max-width: 900px) {
+/* No tablet, três colunas; a primeira lista ocupa duas. */
+@media (max-width: 1000px) {
+  dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  dl div:first-child { grid-column: span 2; }
+}
+@media (max-width: 620px) {
   dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  dl div:first-child { grid-column: 1 / -1; }
 }
