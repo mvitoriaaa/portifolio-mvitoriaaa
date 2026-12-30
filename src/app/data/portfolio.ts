@@ -160,7 +160,7 @@ export const formacoes = [
   {
     curso: 'Ciências da Computação',
     instituicao: 'Fametro, Manaus',
-    situacao: '6º período, desde 2022',
+    situacao: '6º período, desde 2024. Formatura em 2028',
     logo: 'assets/logo-fametro.png',
   },
   {
