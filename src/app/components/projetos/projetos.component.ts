@@ -9,7 +9,9 @@ import { projetos } from '../../data/portfolio';
 
       @for (projeto of comImagem; track projeto.titulo) {
         <article class="destaque">
-          <img [src]="projeto.imagem!.src" [alt]="projeto.imagem!.alt" width="1440" height="810" />
+          <div class="quadro" [style.background]="projeto.imagem!.fundo">
+            <img [src]="projeto.imagem!.src" [alt]="projeto.imagem!.alt" width="1440" height="810" />
+          </div>
           <div class="texto">
             <h3>{{ projeto.titulo }}</h3>
             <p class="contexto">{{ projeto.contexto }}</p>

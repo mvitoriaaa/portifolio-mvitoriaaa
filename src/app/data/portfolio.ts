@@ -14,7 +14,8 @@ export interface Projeto {
   descricao: string;
   ferramentas: string[];
   links: Link[];
-  imagem?: { src: string; alt: string };
+  /** `fundo` é a cor atrás da captura de tela. */
+  imagem?: { src: string; alt: string; fundo: string };
 }
 
 export const contatos: Link[] = [
@@ -35,6 +36,7 @@ export const projetos: Projeto[] = [
     imagem: {
       src: 'assets/projetos/amazonas-refrilar.webp',
       alt: 'Página inicial da loja Amazonas Refrilar, com busca, categorias e um gás refrigerante em destaque',
+      fundo: '#ffc93c',
     },
   },
   {
@@ -50,6 +52,7 @@ export const projetos: Projeto[] = [
     imagem: {
       src: 'assets/projetos/aquasafe.webp',
       alt: 'Página pública do AquaSafe com a situação da comunidade, a próxima visita e os avisos, em dados de exemplo',
+      fundo: '#1f7a68',
     },
   },
   {

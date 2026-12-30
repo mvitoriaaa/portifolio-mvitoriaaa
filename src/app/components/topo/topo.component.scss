@@ -1,3 +1,5 @@
+.topo { overflow: hidden; background: var(--azul); color: var(--branco); }
+
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -10,15 +12,56 @@ nav {
 
 .nome { margin-right: auto; font-weight: 700; }
 
-.apresentacao { padding-block: clamp(64px, 11vw, 152px) clamp(16px, 3vw, 40px); }
+.apresentacao {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px clamp(32px, 5vw, 80px);
+}
 
-h1 { max-width: 19ch; font-size: clamp(2.25rem, 5.4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.035em; }
+.texto { align-self: center; padding-block: clamp(48px, 7vw, 96px); }
 
-p { max-width: 46ch; margin-top: 28px; color: var(--tinta-suave); font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
+h1 { font-size: clamp(2.25rem, 4.5vw, 4.125rem); line-height: 1.02; letter-spacing: -0.035em; }
 
-ul { display: flex; gap: 24px; margin: 16px 0 0; padding: 0; list-style: none; }
-li a { display: inline-block; padding-block: 10px; color: var(--azul); font-weight: 650; }
+p { max-width: 42ch; margin-top: 28px; font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
+
+ul { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+li a {
+  display: block;
+  padding: 11px 22px;
+  border: 2px solid var(--amarelo);
+  color: var(--branco);
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+li:first-child a, li a:hover { background: var(--amarelo); color: var(--tinta); }
+li:first-child a:hover { background: var(--branco); border-color: var(--branco); }
+
+/* As telas passam da borda de baixo do topo de propósito. */
+.telas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 28px);
+  align-items: start;
+  align-self: end;
+  height: min(25vw, 360px);
+
+  img { border-radius: 22px 22px 0 0; animation: subir 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  img:last-child { margin-top: clamp(28px, 5vw, 72px); animation-delay: 0.12s; }
+}
+
+@keyframes subir { from { transform: translateY(35%); } }
+
+@media (max-width: 760px) {
+  .apresentacao { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .texto { padding-bottom: 16px; }
+  .telas { height: 60vw; }
+}
 
 @media (max-width: 560px) {
   .nome { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .telas img { animation: none; }
 }

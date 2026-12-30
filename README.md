@@ -19,7 +19,7 @@ Abra `http://localhost:4200`. Para gerar a versão de produção, use `npm run b
 
 Textos, projetos, experiências e links ficam em um só arquivo: [`src/app/data/portfolio.ts`](src/app/data/portfolio.ts).
 
-Para um projeto aparecer em destaque, coloque a captura de tela (16:9) em `src/assets/projetos/` e preencha o campo `imagem`. Sem imagem, ele entra na lista.
+Para um projeto aparecer em destaque, coloque a captura de tela (16:9) em `src/assets/projetos/` e preencha o campo `imagem`, com a cor de fundo. Sem imagem, ele entra na lista.
 
 ## Estrutura
 

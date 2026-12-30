@@ -13,8 +13,8 @@ import { contatos } from '../../data/portfolio';
         <a href="#contato">Contato</a>
       </nav>
       <div class="faixa apresentacao">
-        <h1>Desenvolvo sistemas web e cuido da infraestrutura que os mantém no ar.</h1>
-        <div>
+        <div class="texto">
+          <h1>Desenvolvo sistemas web e cuido da infraestrutura que os mantém no ar.</h1>
           <p>
             Sou a Maria Aparecida, estudante de Ciências da Computação em Manaus. Procuro estágio,
             vaga júnior ou freela.
@@ -24,6 +24,10 @@ import { contatos } from '../../data/portfolio';
               <li><a [href]="contato.href" target="_blank" rel="noopener">{{ contato.label }}</a></li>
             }
           </ul>
+        </div>
+        <div class="telas">
+          <img src="assets/projetos/amazonas-refrilar-celular.webp" width="600" height="862" alt="Loja Amazonas Refrilar no celular" />
+          <img src="assets/projetos/aquasafe-celular.webp" width="600" height="862" alt="AquaSafe no celular" />
         </div>
       </div>
     </header>
