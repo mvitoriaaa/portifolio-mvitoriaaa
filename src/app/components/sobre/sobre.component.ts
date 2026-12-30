@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { eventos, ferramentas, formacoes } from '../../data/portfolio';
+import { eventos, formacoes } from '../../data/portfolio';
 
 @Component({
   selector: 'app-sobre',
@@ -19,27 +19,18 @@ import { eventos, ferramentas, formacoes } from '../../data/portfolio';
           </p>
           <p>{{ eventos }}</p>
         </div>
-        <dl>
-          @for (grupo of ferramentas; track grupo.area) {
-            <div>
-              <dt>{{ grupo.area }}</dt>
-              <dd>{{ grupo.itens }}</dd>
-            </div>
+        <div class="formacao">
+          @for (item of formacoes; track item.curso) {
+            <article>
+              <img [src]="item.logo" alt="" />
+              <div>
+                <h3>{{ item.curso }}</h3>
+                <p>{{ item.instituicao }}</p>
+                <p>{{ item.situacao }}</p>
+              </div>
+            </article>
           }
-        </dl>
-      </div>
-
-      <div class="formacao">
-        @for (item of formacoes; track item.curso) {
-          <article>
-            <img [src]="item.logo" alt="" />
-            <div>
-              <h3>{{ item.curso }}</h3>
-              <p>{{ item.instituicao }}</p>
-              <p>{{ item.situacao }}</p>
-            </div>
-          </article>
-        }
+        </div>
       </div>
     </section>
   `,
@@ -47,6 +38,5 @@ import { eventos, ferramentas, formacoes } from '../../data/portfolio';
 })
 export class SobreComponent {
   readonly eventos = eventos;
-  readonly ferramentas = ferramentas;
   readonly formacoes = formacoes;
 }

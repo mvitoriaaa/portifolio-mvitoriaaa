@@ -10,6 +10,7 @@ import { contatos, curriculo, resumo } from '../../data/portfolio';
     <div class="menu">
       <nav class="faixa" aria-label="Seções">
         <a class="nome" href="#inicio"><app-logo />Maria Vitória</a>
+        <a href="#tecnologias">Tecnologias</a>
         <a href="#projetos">Projetos</a>
         <a href="#experiencia">Experiência</a>
         <a href="#sobre">Sobre</a>

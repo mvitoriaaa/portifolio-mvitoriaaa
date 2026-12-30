@@ -69,6 +69,20 @@ export const projetos: Projeto[] = [
     },
   },
   {
+    titulo: 'Changeover',
+    contexto: 'Foxconn, sistema interno',
+    descricao: 'Sistema que controla a troca de produto nas linhas de produção da fábrica.',
+    ferramentas: ['Angular', 'TypeScript', 'Java', 'Spring Boot', 'SQL Server'],
+    links: [],
+  },
+  {
+    titulo: 'Downtime',
+    contexto: 'Foxconn, sistema interno',
+    descricao: 'Sistema interno da fábrica em que trabalho como desenvolvedora.',
+    ferramentas: [],
+    links: [],
+  },
+  {
     titulo: 'Reconhecimento de gestos',
     contexto: 'Visão computacional',
     descricao:
@@ -131,13 +145,15 @@ export const experiencias = [
   },
 ];
 
+/** Aparecem em letras grandes na seção Tecnologias. */
+export const principais = ['Angular', 'TypeScript', 'Java', 'Spring Boot', 'Python', '.NET'];
+
 export const ferramentas = [
-  { area: 'Front-end', itens: 'Angular, React, TypeScript, JavaScript, HTML, CSS, SCSS, Bootstrap' },
-  { area: 'Back-end', itens: 'Java, Spring Boot, Node.js, Strapi, Python' },
-  { area: 'Outras linguagens', itens: 'C, C++' },
-  { area: 'Banco de dados', itens: 'MySQL, PostgreSQL, SQL Server, MariaDB' },
-  { area: 'Infraestrutura', itens: 'Zabbix, Grafana, Docker, servidores Linux' },
-  { area: 'Dia a dia', itens: 'Git, GitLab, GitHub, Postman' },
+  { area: 'Também programo com', itens: ['JavaScript', 'React', 'Node.js', 'Strapi', 'HTML', 'CSS', 'SCSS', 'Bootstrap', 'C', 'C++'] },
+  { area: 'Banco de dados', itens: ['MySQL', 'PostgreSQL', 'SQL Server', 'MariaDB', 'DBeaver'] },
+  { area: 'Infraestrutura', itens: ['Linux', 'Docker', 'Zabbix', 'Grafana'] },
+  { area: 'Código e testes', itens: ['Git', 'GitLab', 'GitHub', 'Postman', 'JetBrains'] },
+  { area: 'Design e organização', itens: ['Figma', 'Jira', 'Trello'] },
 ];
 
 export const formacoes = [
