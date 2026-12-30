@@ -1,59 +1,32 @@
-# PortifiloArkill
+# Portfólio de Maria Aparecida
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+Site pessoal com meus projetos, experiência e contato.
 
-## Development server
+**No ar:** [portifolio-arkill.vercel.app](https://portifolio-arkill.vercel.app)
 
-To start a local development server, run:
+## Rodar localmente
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Precisa do Node.js 22 ou mais recente.
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Abra `http://localhost:4200`. Para gerar a versão de produção, use `npm run build`.
 
-```bash
-ng generate --help
-```
+## Atualizar o conteúdo
 
-## Building
+Textos, projetos, experiências e links ficam em um só arquivo: [`src/app/data/portfolio.ts`](src/app/data/portfolio.ts).
 
-To build the project run:
+Para um projeto aparecer em destaque, coloque a captura de tela (16:9) em `src/assets/projetos/` e preencha o campo `imagem`. Sem imagem, ele entra na lista.
 
-```bash
-ng build
-```
+## Estrutura
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+| Caminho | O que tem |
+| --- | --- |
+| `src/app/data/` | Conteúdo do site |
+| `src/app/components/` | Uma pasta por seção |
+| `src/styles.scss` | Cores, fontes e estilos gerais |
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Feito com Angular, TypeScript e SCSS. O Vercel publica a branch `main`.

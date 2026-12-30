@@ -1,0 +1,35 @@
+import { Component } from '@angular/core';
+import { contatos } from '../../data/portfolio';
+
+@Component({
+  selector: 'app-topo',
+  template: `
+    <header class="topo" id="inicio">
+      <nav class="faixa" aria-label="Seções">
+        <a class="nome" href="#inicio">Maria Aparecida</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="faixa apresentacao">
+        <h1>Desenvolvo sistemas web e cuido da infraestrutura que os mantém no ar.</h1>
+        <div>
+          <p>
+            Sou a Maria Aparecida, estudante de Ciências da Computação em Manaus. Procuro estágio,
+            vaga júnior ou freela.
+          </p>
+          <ul>
+            @for (contato of contatos; track contato.href) {
+              <li><a [href]="contato.href" target="_blank" rel="noopener">{{ contato.label }}</a></li>
+            }
+          </ul>
+        </div>
+      </div>
+    </header>
+  `,
+  styleUrl: './topo.component.scss',
+})
+export class TopoComponent {
+  readonly contatos = contatos.filter((c) => c.href.startsWith('http'));
+}

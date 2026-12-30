@@ -1,99 +1,23 @@
-.about {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.about-grid {
+.colunas, .formacao {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: start;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px clamp(32px, 6vw, 96px);
 }
 
-.about-text {
-  p {
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 16px;
-    margin-bottom: 20px;
+.historia { font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
+.historia p + p { margin-top: 1em; }
 
-    strong { color: var(--text); }
-    .accent { color: var(--accent); }
-  }
-}
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 16px; padding-block: 14px; border-top: 1px solid var(--linha); }
+dl div:first-child { padding-top: 0; border: 0; }
+dt { font-weight: 650; }
+dd { margin: 0; }
 
-.about-details {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
+.formacao { margin-top: clamp(48px, 7vw, 96px); }
+.formacao article { display: flex; gap: 24px; align-items: center; }
+.formacao img { width: 120px; height: 72px; object-fit: contain; }
 
-.detail-item {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 20px;
-  border: 1px solid var(--border);
-  background: var(--surface2);
-  position: relative;
-  overflow: hidden;
-  transition: border-color 0.3s;
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 3px;
-    background: var(--accent);
-  }
-
-  &:hover { border-color: var(--accent); }
-}
-
-.detail-icon {
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  flex-shrink: 0;
-  color: var(--accent);
-
-  svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    fill: currentColor;
-  }
-}
-
-.detail-label {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-
-.detail-value {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-// reveal animation
-::ng-deep .reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s, transform 0.8s;
-
-  &.visible {
-    opacity: 1;
-    transform: none;
-  }
+@media (max-width: 760px) {
+  .colunas, .formacao { grid-template-columns: minmax(0, 1fr); }
+  dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
