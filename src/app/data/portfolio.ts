@@ -78,7 +78,7 @@ export const projetos: Projeto[] = [
   {
     titulo: 'Downtime',
     contexto: 'Foxconn, sistema interno',
-    descricao: 'Sistema interno da fábrica em que trabalho como desenvolvedora.',
+    descricao: 'Sistema para paradas de linha na produção da fábrica.',
     ferramentas: [],
     links: [],
   },
