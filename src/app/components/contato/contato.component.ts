@@ -2,18 +2,19 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { apiUrl } from '../../data/api';
+import { LogoComponent } from '../logo/logo.component';
 import { contatos } from '../../data/portfolio';
 
 @Component({
   selector: 'app-contato',
-  imports: [ReactiveFormsModule],
+  imports: [LogoComponent, ReactiveFormsModule],
   template: `
     <footer id="contato">
       <div class="faixa">
         <div class="colunas">
           <div>
             <h2>Vamos conversar?</h2>
-            <p>Estou aberta a estágio, vaga júnior, freelas e colaborações em projetos.</p>
+            <p>Estou aberta a freelas e colaborações em projetos.</p>
             <ul>
               @for (contato of contatos; track contato.href) {
                 <li><a [href]="contato.href" target="_blank" rel="noopener">{{ contato.label }}</a></li>
@@ -37,7 +38,7 @@ import { contatos } from '../../data/portfolio';
             </form>
           }
         </div>
-        <p class="assinatura">Maria Aparecida, Manaus, {{ ano }}</p>
+        <p class="assinatura"><app-logo />Maria Aparecida, Manaus, {{ ano }}</p>
       </div>
     </footer>
   `,

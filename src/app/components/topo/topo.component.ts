@@ -1,35 +1,36 @@
 import { Component } from '@angular/core';
-import { contatos, resumo } from '../../data/portfolio';
+import { CamadasComponent } from '../camadas/camadas.component';
+import { LogoComponent } from '../logo/logo.component';
+import { contatos, curriculo, resumo } from '../../data/portfolio';
 
 @Component({
   selector: 'app-topo',
+  imports: [CamadasComponent, LogoComponent],
   template: `
-    <header class="topo" id="inicio">
+    <div class="menu">
       <nav class="faixa" aria-label="Seções">
-        <a class="nome" href="#inicio">Maria Aparecida</a>
+        <a class="nome" href="#inicio"><app-logo />Maria Aparecida</a>
         <a href="#projetos">Projetos</a>
         <a href="#experiencia">Experiência</a>
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
       </nav>
-      <div class="faixa apresentacao">
-        <div class="texto">
-          <h1>Desenvolvo sistemas web e cuido da infraestrutura que os mantém no ar.</h1>
-          <p>
-            Sou a Maria Aparecida, de Manaus. Faço da tela que a pessoa usa ao painel que avisa quando
-            o servidor precisa de atenção.
-          </p>
-          <ul>
-            @for (contato of contatos; track contato.href) {
-              <li><a [href]="contato.href" target="_blank" rel="noopener">{{ contato.label }}</a></li>
-            }
-          </ul>
-        </div>
-        <div class="telas">
-          <img src="assets/projetos/amazonas-refrilar-celular.webp" width="600" height="862" alt="Loja Amazonas Refrilar no celular" />
-          <img src="assets/projetos/aquasafe-celular.webp" width="600" height="862" alt="AquaSafe no celular" />
-        </div>
+    </div>
+    <header id="inicio" class="faixa">
+      <div class="abertura">
+        <h1>Desenvolvo sistemas web, da tela ao banco de dados.</h1>
+        <p>
+          Sou a Maria Aparecida, desenvolvedora júnior na Foxconn, em Manaus. Trabalho com
+          Angular, Java, Spring Boot e Python.
+        </p>
+        <ul>
+          <li><a [href]="curriculo" download>Baixar currículo</a></li>
+          @for (contato of contatos; track contato.href) {
+            <li><a [href]="contato.href" target="_blank" rel="noopener">{{ contato.label }}</a></li>
+          }
+        </ul>
       </div>
+      <app-camadas />
     </header>
     <section class="resumo" aria-label="Resumo">
       <dl class="faixa">
@@ -45,6 +46,7 @@ import { contatos, resumo } from '../../data/portfolio';
   styleUrl: './topo.component.scss',
 })
 export class TopoComponent {
+  readonly curriculo = curriculo;
   readonly resumo = resumo;
   readonly contatos = contatos.filter((c) => c.href.startsWith('http'));
 }

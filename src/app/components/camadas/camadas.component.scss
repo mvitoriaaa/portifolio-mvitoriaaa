@@ -1,0 +1,58 @@
+@property --distancia { syntax: '<length>'; inherits: true; initial-value: 74px; }
+
+:host { display: grid; place-items: center; height: 600px; perspective: 2400px; }
+
+.pilha {
+  position: relative;
+  width: 370px;
+  height: 290px;
+  transform-style: preserve-3d;
+  transform: rotateX(52deg) rotateZ(-34deg);
+}
+
+.placa {
+  position: absolute;
+  inset: 0;
+  padding: 18px 22px;
+  border: 1px solid #3a3e46;
+  background: #15171b;
+  color: #b9bec7;
+  transform: translateZ(calc(var(--nivel) * var(--distancia)));
+}
+.placa:nth-child(1) { --nivel: -1.5; }
+.placa:nth-child(2) { --nivel: -0.5; }
+.placa:nth-child(3) { --nivel: 0.5; }
+.placa:nth-child(4) { --nivel: 1.5; }
+
+/* O nome fica na borda de baixo, a parte da placa que as de cima não cobrem. */
+b { position: absolute; right: 20px; bottom: 14px; color: var(--verde); font: 700 25px var(--titulo); }
+pre { margin: 0; font: 13px/1.55 ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 0; border-bottom: 1px solid #3a3e46; text-align: left; font-weight: 400; }
+
+.tela { background: #e7e9ed; color: #15181d; }
+.tela b { position: static; display: block; margin-bottom: 12px; color: inherit; }
+.tela span { display: block; margin-bottom: 3px; font-size: 14px; }
+.tela i { display: block; margin-bottom: 10px; padding: 6px 10px; border: 1px solid #a7acb5; background: #fff; font-style: normal; font-size: 15px; }
+.tela em { display: inline-block; padding: 8px 16px; background: #2f4569; color: #fff; font-style: normal; font-size: 15px; font-weight: 650; }
+
+@media (max-width: 900px) {
+  :host { height: 390px; }
+  .pilha { zoom: 0.66; }
+}
+
+/* Ao entrar, as placas se separam; ao rolar, abrem mais um pouco. */
+@media (prefers-reduced-motion: no-preference) {
+  .pilha { animation: separar 1.4s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+
+  @supports (animation-timeline: scroll()) {
+    .pilha {
+      animation: separar 1.4s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, abrir linear forwards;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 600px;
+    }
+  }
+}
+@keyframes separar { from { --distancia: 6px; } }
+@keyframes abrir { to { --distancia: 124px; } }

@@ -10,8 +10,8 @@ import { eventos, ferramentas, formacoes } from '../../data/portfolio';
         <div class="historia">
           <p>
             Comecei no Técnico em Informática e logo passei a ensinar: fui instrutora na Microlins.
-            Depois fiz sistemas sob encomenda para a Sagatti, trabalhei na Amazonas Frigelar e hoje
-            estou na DigiBoard, monitorando servidores.
+            Depois fiz sistemas sob encomenda para a Sagatti, criei a loja online da Amazonas Refrilar e
+            monitorei servidores na DigiBoard. Hoje sou desenvolvedora júnior na Foxconn.
           </p>
           <p>
             Gosto de fazer produtos que resolvem problemas reais, com código limpo e telas que as

@@ -16,7 +16,7 @@
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
 body {
   margin: 0;
@@ -41,4 +41,22 @@ section.faixa, section > .faixa, footer > .faixa { padding-block: clamp(56px, 7.
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+/*
+ * Movimento ligado à rolagem, só em CSS. Navegadores sem suporte, e quem pede
+ * menos movimento, veem tudo parado e completo.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    section h2, footer h2 {
+      animation: emergir linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 140%;
+    }
+  }
+}
+
+@keyframes emergir {
+  from { opacity: 0; transform: translateY(48px); }
 }

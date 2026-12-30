@@ -13,3 +13,21 @@ li > p:first-child { color: var(--verde); }
 @media (max-width: 760px) {
   li { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* A linha de cada experiência se completa com a rolagem. */
+li { position: relative; }
+li::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: #67748a;
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    li::before { animation: correr linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+@keyframes correr { from { transform: scaleX(0); } }

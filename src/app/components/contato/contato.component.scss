@@ -2,7 +2,7 @@ footer { background: var(--fundo); border-top: 1px solid var(--linha); }
 h2 { margin-bottom: 16px; }
 ul { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 24px 0 0; padding: 0; list-style: none; }
 li a { display: inline-block; padding-block: 8px; color: var(--azul); font: 700 clamp(1.5rem, 3vw, 2.25rem) var(--titulo); }
-.assinatura { margin-top: clamp(48px, 7vw, 96px); color: var(--tinta-suave); }
+.assinatura { display: flex; gap: 14px; align-items: center; margin-top: clamp(48px, 7vw, 96px); color: var(--tinta-suave); }
 
 .colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px clamp(32px, 6vw, 96px); }
 

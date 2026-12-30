@@ -1,30 +1,35 @@
-.topo { overflow: hidden; background: var(--preto); }
+/* O componente não gera caixa, para o menu ficar preso durante a página toda. */
+:host { display: contents; }
+
+.menu { position: sticky; top: 0; z-index: 3; background: var(--preto); border-bottom: 1px solid var(--linha); }
 
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 clamp(18px, 3vw, 36px);
-  padding-top: 20px;
+  align-items: center;
+  gap: 0 clamp(16px, 3vw, 36px);
+  padding-block: 10px;
 
   a { padding-block: 11px; text-decoration: none; }
   a:hover { text-decoration: underline; }
 }
 
-.nome { margin-right: auto; font-weight: 700; }
+.nome { display: flex; gap: 12px; align-items: center; margin-right: auto; font-weight: 700; }
 
-.apresentacao {
+header {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 48px clamp(32px, 5vw, 80px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 32px;
+  align-items: center;
+  overflow: hidden;
 }
+.abertura { padding-block: clamp(40px, 6vw, 80px); }
 
-.texto { align-self: center; padding-block: clamp(48px, 7vw, 96px); }
+h1 { font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.035em; }
 
-h1 { font-size: clamp(2.25rem, 4.5vw, 4.125rem); line-height: 1.02; letter-spacing: -0.035em; }
+p { max-width: 38ch; margin-top: 24px; color: var(--tinta-suave); font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
 
-p { max-width: 42ch; margin-top: 28px; color: var(--tinta-suave); font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
-
-ul { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+ul { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
 li a {
   display: block;
   padding: 11px 22px;
@@ -36,19 +41,6 @@ li a {
 }
 li:first-child a, li a:hover { background: var(--azul); color: var(--preto); }
 li:first-child a:hover { background: var(--tinta); border-color: var(--tinta); }
-
-/* As telas passam da borda de baixo do topo de propósito. */
-.telas {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(14px, 1.8vw, 28px);
-  align-items: start;
-  align-self: end;
-  height: min(25vw, 360px);
-
-  img { border-radius: 22px 22px 0 0; animation: subir 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-  img:last-child { margin-top: clamp(28px, 5vw, 72px); animation-delay: 0.12s; }
-}
 
 .resumo { background: var(--fundo); border-block: 1px solid var(--linha); }
 
@@ -62,20 +54,13 @@ dl {
 dt { color: var(--verde); }
 dd { margin: 4px 0 0; }
 
-@media (max-width: 900px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-@keyframes subir { from { transform: translateY(35%); } }
-
-@media (max-width: 760px) {
-  .apresentacao { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .texto { padding-bottom: 16px; }
-  .telas { height: 60vw; }
+@media (max-width: 900px) {
+  header { grid-template-columns: minmax(0, 1fr); }
+  .abertura { padding-bottom: 0; }
+  dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 560px) {
+  .menu { position: static; }
   .nome { width: 100%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .telas img { animation: none; }
 }
