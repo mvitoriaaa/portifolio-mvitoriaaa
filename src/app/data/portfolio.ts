@@ -33,7 +33,7 @@ export const curriculo = 'curriculo-maria-vitoria.pdf';
 
 export const contatos: Link[] = [
   { label: 'mariaap4recida00670@gmail.com', href: 'mailto:mariaap4recida00670@gmail.com' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/maria-aparecida-aa68a4243/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/maria-vit%C3%B3ria-aa68a4243/' },
   { label: 'GitHub', href: 'https://github.com/mvitoriaaa' },
 ];
 
