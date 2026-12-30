@@ -1,15 +1,17 @@
 import { Component } from '@angular/core';
+import { RevelarDirective } from '../../revelar.directive';
 import { experiencias } from '../../data/portfolio';
 
 @Component({
   selector: 'app-experiencia',
+  imports: [RevelarDirective],
   template: `
     <section id="experiencia">
       <div class="faixa">
-        <h2>Experiência</h2>
+        <h2 appRevelar>Experiência</h2>
         <ol>
           @for (exp of experiencias; track exp.empresa) {
-            <li>
+            <li appRevelar>
               <p>{{ exp.quando }}</p>
               <div>
                 <h3>{{ exp.empresa }}</h3>

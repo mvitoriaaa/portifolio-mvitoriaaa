@@ -43,20 +43,11 @@ section.faixa, section > .faixa, footer > .faixa { padding-block: clamp(56px, 7.
   html { scroll-behavior: auto; }
 }
 
-/*
- * Movimento ligado à rolagem, só em CSS. Navegadores sem suporte, e quem pede
- * menos movimento, veem tudo parado e completo.
- */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    section h2, footer h2 {
-      animation: emergir linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 140%;
-    }
+/* Surgimento ao entrar na tela (revelar.directive.ts). Quem pede menos movimento vê tudo pronto. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .revelar {
+    transition: opacity 0.7s, translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--fila, 0) * 90ms);
   }
-}
-
-@keyframes emergir {
-  from { opacity: 0; transform: translateY(48px); }
+  .revelar:not(.visto) { opacity: 0; translate: 0 36px; }
 }

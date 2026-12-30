@@ -14,7 +14,7 @@ li > p:first-child { color: var(--verde); }
   li { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* A linha de cada experiência se completa com a rolagem. */
+/* A linha de cada experiência se completa quando ela aparece. */
 li { position: relative; }
 li::before {
   content: '';
@@ -26,8 +26,6 @@ li::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    li::before { animation: correr linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-  }
+  li::before { transition: transform 1.2s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  li:not(.visto)::before { transform: scaleX(0); }
 }
-@keyframes correr { from { transform: scaleX(0); } }

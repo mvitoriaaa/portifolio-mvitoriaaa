@@ -30,11 +30,3 @@ dd { margin: 0; font-size: 1.1875rem; line-height: 1.7; }
   dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   dl div:first-child { grid-column: 1 / -1; }
 }
-
-/* As palavras grandes se acendem conforme chegam na tela. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .principais li { animation: acender linear both; animation-timeline: view(); animation-range: entry 20% cover 30%; }
-  }
-}
-@keyframes acender { from { opacity: 0.12; } }

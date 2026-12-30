@@ -1,3 +1,4 @@
+import { RevelarDirective } from '../../revelar.directive';
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -7,15 +8,15 @@ import { contatos } from '../../data/portfolio';
 
 @Component({
   selector: 'app-contato',
-  imports: [LogoComponent, ReactiveFormsModule],
+  imports: [RevelarDirective, LogoComponent, ReactiveFormsModule],
   template: `
     <footer id="contato">
       <div class="faixa">
         <div class="colunas">
           <div>
-            <h2>Vamos conversar?</h2>
+            <h2 appRevelar>Vamos conversar?</h2>
             <p>Estou aberta a freelas e colaborações em projetos.</p>
-            <ul>
+            <ul appRevelar>
               @for (contato of contatos; track contato.href) {
                 <li><a [href]="contato.href" [target]="contato.href.startsWith('http') ? '_blank' : '_self'" rel="noopener">{{ contato.label }}</a></li>
               }

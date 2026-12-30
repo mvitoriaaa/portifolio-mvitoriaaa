@@ -42,8 +42,10 @@ th, td { padding: 9px 0; border-bottom: 1px solid #3a3e46; text-align: left; fon
   .pilha { zoom: 0.66; }
 }
 
-/* Ao entrar, as placas se separam; ao rolar, abrem mais um pouco. */
+/* As placas se separam ao entrar, abrem mais ao rolar e flutuam devagar o tempo todo. */
 @media (prefers-reduced-motion: no-preference) {
+  :host { animation: flutuar 3.5s ease-in-out infinite alternate; }
+
   .pilha { animation: separar 1.4s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 
   @supports (animation-timeline: scroll()) {
@@ -56,3 +58,4 @@ th, td { padding: 9px 0; border-bottom: 1px solid #3a3e46; text-align: left; fon
 }
 @keyframes separar { from { --distancia: 6px; } }
 @keyframes abrir { to { --distancia: 124px; } }
+@keyframes flutuar { from { translate: 0 7px; } to { translate: 0 -7px; } }

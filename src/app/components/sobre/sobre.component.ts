@@ -1,13 +1,15 @@
 import { Component } from '@angular/core';
+import { RevelarDirective } from '../../revelar.directive';
 import { eventos, formacoes } from '../../data/portfolio';
 
 @Component({
   selector: 'app-sobre',
+  imports: [RevelarDirective],
   template: `
     <section class="faixa" id="sobre">
-      <h2>Sobre</h2>
+      <h2 appRevelar>Sobre</h2>
       <div class="colunas">
-        <div class="historia">
+        <div class="historia" appRevelar>
           <p>
             Comecei no Técnico em Informática e logo passei a ensinar: fui instrutora na Microlins.
             Depois fiz sistemas sob encomenda para a Sagatti, criei a loja online da Amazonas Refrilar e
@@ -21,7 +23,7 @@ import { eventos, formacoes } from '../../data/portfolio';
         </div>
         <div class="formacao">
           @for (item of formacoes; track item.curso) {
-            <article>
+            <article [appRevelar]="$index + 1">
               <img [src]="item.logo" alt="" />
               <div>
                 <h3>{{ item.curso }}</h3>

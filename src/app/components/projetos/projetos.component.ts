@@ -1,11 +1,13 @@
 import { Component, computed, signal } from '@angular/core';
+import { RevelarDirective } from '../../revelar.directive';
 import { filtros, projetos } from '../../data/portfolio';
 
 @Component({
   selector: 'app-projetos',
+  imports: [RevelarDirective],
   template: `
     <section class="faixa" id="projetos">
-      <h2>Projetos</h2>
+      <h2 appRevelar>Projetos</h2>
 
       <div class="filtros" role="group" aria-label="Filtrar projetos por tecnologia">
         <button type="button" [attr.aria-pressed]="!filtro()" (click)="filtro.set('')">Todos</button>
@@ -15,7 +17,7 @@ import { filtros, projetos } from '../../data/portfolio';
       </div>
 
       @for (projeto of comImagem(); track projeto.titulo) {
-        <article class="destaque">
+        <article class="destaque" appRevelar>
           <div class="quadro" [style.background]="projeto.imagem!.fundo">
             <img [src]="projeto.imagem!.src" [alt]="projeto.imagem!.alt" width="1440" height="810" />
           </div>
@@ -35,7 +37,7 @@ import { filtros, projetos } from '../../data/portfolio';
 
       <div class="lista">
         @for (projeto of semImagem(); track projeto.titulo) {
-          <article>
+          <article appRevelar>
             <div>
               <h3>{{ projeto.titulo }}</h3>
               <p class="contexto">{{ projeto.contexto }}</p>
